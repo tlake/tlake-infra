@@ -86,7 +86,7 @@ spec:
       volumes:
         - name: "backup"
           persistentVolumeClaim:
-            claimName: "backup"
+            claimName: "backup-lh"
 
         - name: "crontab"
           configMap:

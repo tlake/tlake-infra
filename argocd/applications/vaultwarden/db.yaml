@@ -65,13 +65,9 @@ spec:
         - name: "dockerhub-tlake-read-only"
 
       volumes:
-        - name: "app-data"
-          persistentVolumeClaim:
-            claimName: "app-data"
-
         - name: "postgres-data"
           persistentVolumeClaim:
-            claimName: "postgres-data"
+            claimName: "postgres-data-lh"
 
 ---
 

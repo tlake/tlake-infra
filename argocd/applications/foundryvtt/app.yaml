@@ -3,12 +3,68 @@ apiVersion: apps/v1
 metadata:
   labels:
     app: "foundryvtt"
+    service: "foundryvtt-nasfix"
+  name: "foundryvtt-nasfix"
+  namespace: "foundryvtt"
+
+spec:
+  replicas: 1
+  revisionHistoryLimit: 0
+
+  selector:
+    matchLabels:
+      app: "foundryvtt"
+      service: "foundryvtt-nasfix"
+
+  template:
+    metadata:
+      labels:
+        app: "foundryvtt"
+        service: "foundryvtt-nasfix"
+      name: "foundryvtt-nasfix"
+      namespace: "foundryvtt"
+
+    spec:
+      containers:
+        - name: "nasfix"
+          image: "alpine"
+          imagePullPolicy: "IfNotPresent"
+          command: ["/bin/sh", "-c", "sleep infinity"]
+          volumeMounts:
+            - name: "backup"
+              mountPath: "/tmp/backup"
+            - name: "container-cache"
+              mountPath: "/tmp/container-cache"
+            - name: "load"
+              mountPath: "/tmp/load"
+
+      imagePullSecrets:
+        - name: "dockerhub-tlake-read-only"
+
+      volumes:
+        - name: "backup"
+          persistentVolumeClaim:
+            claimName: "backup-lh"
+        - name: "container-cache"
+          persistentVolumeClaim:
+            claimName: "container-cache-lh"
+        - name: "load"
+          persistentVolumeClaim:
+            claimName: "load-lh"
+
+---
+
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  labels:
+    app: "foundryvtt"
     service: "foundryvtt-app"
   name: "foundryvtt-app"
   namespace: "foundryvtt"
 
 spec:
-  replicas: 1
+  replicas: 0
   revisionHistoryLimit: 0
 
   selector:
@@ -37,8 +93,14 @@ spec:
 
       containers:
         - name: "app"
+          # version 13.344
+          image: "felddy/foundryvtt@sha256:059b61b5ef787d09739ba3e7a8656275891633287ac81a61ff22481a26ec04fb"
+          # version 12.343
+          #image: "felddy/foundryvtt@sha256:6c5e3e9ffbb043626116c48dc4e2f2a07bdc45c406edeb8ac5e7c9abacc0e07b"
+          # version 12.324
+          #image: "felddy/foundryvtt@sha256:469098ad090c1a8457d52ee388caaf70c3418cf91a39e6cb75670b16706192fb"
           # version 11.315
-          image: "felddy/foundryvtt@sha256:6a79a9fe9110d7447e7b36f534402884a2c88783dc59b7d25943a3c47145ab03"
+          #image: "felddy/foundryvtt@sha256:6a79a9fe9110d7447e7b36f534402884a2c88783dc59b7d25943a3c47145ab03"
           imagePullPolicy: "IfNotPresent"
 
           env:
@@ -81,7 +143,7 @@ spec:
             - name: "FOUNDRY_WORLD"
               value: "import_campaign"
             
-            - name: "TIMEZONE"
+            - name: "TZ"
               value: "America/Los_Angeles"
 
           ports:
@@ -111,7 +173,7 @@ spec:
       volumes:
         - name: "container-cache"
           persistentVolumeClaim:
-            claimName: "container-cache"
+            claimName: "container-cache-lh"
 
         - name: "data"
           persistentVolumeClaim:
@@ -119,7 +181,7 @@ spec:
 
         - name: "load"
           persistentVolumeClaim:
-            claimName: "load"
+            claimName: "load-lh"
 
 ---
 
