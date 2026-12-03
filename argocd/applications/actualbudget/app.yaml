@@ -26,9 +26,9 @@ spec:
     spec:
       containers:
         - name: "app"
-          # version 26.5.0-alpine
-          # Index digest: sha256:63ce69b26356eb274eec1c6429d138809153e6c5ae6fff4a2365eadf41102f35
-          image: "actualbudget/actual-server@sha256:63ce69b26356eb274eec1c6429d138809153e6c5ae6fff4a2365eadf41102f35"
+          # version 26.6.0-alpine
+          # Index digest: sha256:1d2712f4a69677f94c27f0ccdd817903dab5fa897f0e0ff4e165f9c77a8ebbb5
+          image: "actualbudget/actual-server@sha256:1d2712f4a69677f94c27f0ccdd817903dab5fa897f0e0ff4e165f9c77a8ebbb5"
           imagePullPolicy: "IfNotPresent"
 
           env:
