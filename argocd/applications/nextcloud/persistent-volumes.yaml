@@ -1,16 +1,16 @@
-#kind: PersistentVolumeClaim
-#apiVersion: v1
-#metadata:
-#  name: "nextcloud-data"
-#spec:
-#  storageClassName: "nfs-thicket-k8s-data"
-#  accessModes:
-#    - ReadWriteMany
-#  resources:
-#    requests:
-#      storage: "10Mi"
-#
-#---
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: "nextcloud-data"
+spec:
+  storageClassName: "nfs-thicket-k8s-data"
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: "10Mi"
+
+---
 
 kind: PersistentVolumeClaim
 apiVersion: v1
@@ -24,31 +24,31 @@ spec:
     requests:
       storage: "10Mi"
 
-#---
-#
-#kind: PersistentVolumeClaim
-#apiVersion: v1
-#metadata:
-#  name: "postgres-data"
-#spec:
-#  storageClassName: "nfs-thicket-k8s-data"
-#  accessModes:
-#    - ReadWriteMany
-#  resources:
-#    requests:
-#      storage: "10Mi"
-#
-#---
-#
-#kind: PersistentVolumeClaim
-#apiVersion: v1
-#metadata:
-#  name: "nextcloud-storage-backup"
-#spec:
-#  storageClassName: "nfs-thicket-k8s-data"
-#  accessModes:
-#    - ReadWriteMany
-#  resources:
-#    requests:
-#      storage: "10Mi"
+---
+
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: "postgres-data"
+spec:
+  storageClassName: "nfs-thicket-k8s-data"
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: "10Mi"
+
+---
+
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: "nextcloud-storage-backup"
+spec:
+  storageClassName: "nfs-thicket-k8s-data"
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: "10Mi"
 
