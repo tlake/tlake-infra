@@ -8,7 +8,7 @@ metadata:
   namespace: "nextcloud"
 
 spec:
-  replicas: 0
+  replicas: 1
   revisionHistoryLimit: 0
 
   selector:
@@ -102,8 +102,8 @@ spec:
             - mountPath: "/var/www/html"
               name: "nextcloud-storage"
 
-#            - mountPath: "/var/www/html/data"
-#              name: "nextcloud-data"
+            - mountPath: "/var/www/html/data"
+              name: "nextcloud-data"
 
       imagePullSecrets:
         - name: "dockerhub-tlake-read-only"
@@ -113,9 +113,9 @@ spec:
           persistentVolumeClaim:
             claimName: "nextcloud-storage"
 
-#        - name: "nextcloud-data"
-#          persistentVolumeClaim:
-#            claimName: "nextcloud-data"
+        - name: "nextcloud-data"
+          persistentVolumeClaim:
+            claimName: "nextcloud-data"
 
 ---
 
