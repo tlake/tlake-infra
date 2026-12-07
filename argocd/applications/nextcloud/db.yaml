@@ -8,7 +8,7 @@ metadata:
   namespace: "nextcloud"
 
 spec:
-  replicas: 1
+  replicas: 0
   revisionHistoryLimit: 0
 
   selector:
@@ -63,16 +63,16 @@ spec:
               memory: "200Mi"
 
           volumeMounts:
-            - name: "postgres-data"
-              mountPath: "/var/lib/postgresql/data"
+#            - name: "postgres-data"
+#              mountPath: "/var/lib/postgresql/data"
 
       imagePullSecrets:
         - name: "dockerhub-tlake-read-only"
 
-      volumes:
-        - name: "postgres-data"
-          persistentVolumeClaim:
-            claimName: "postgres-data"
+#      volumes:
+#        - name: "postgres-data"
+#          persistentVolumeClaim:
+#            claimName: "postgres-data"
 
 ---
 

@@ -23,7 +23,7 @@ metadata:
   namespace: "nextcloud"
 
 spec:
-  replicas: 1
+  replicas: 0
   revisionHistoryLimit: 0
 
   selector:
@@ -73,8 +73,8 @@ spec:
               mountPath: "/data/source/nextcloud-storage"
               readOnly: true
 
-            - name: "nextcloud-storage-backup"
-              mountPath: "/data/destination"
+#            - name: "nextcloud-storage-backup"
+#              mountPath: "/data/destination"
 
             - name: "crontab"
               mountPath: "/rsync/crontab"
@@ -88,9 +88,9 @@ spec:
           persistentVolumeClaim:
             claimName: "nextcloud-storage"
 
-        - name: "nextcloud-storage-backup"
-          persistentVolumeClaim:
-            claimName: "nextcloud-storage-backup"
+#        - name: "nextcloud-storage-backup"
+#          persistentVolumeClaim:
+#            claimName: "nextcloud-storage-backup"
 
         - name: "crontab"
           configMap:
